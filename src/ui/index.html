@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:">
+  <meta name="viewport" content="width=device-width">
+  <title>PrintAnything</title>
+  <link rel="stylesheet" href="../../node_modules/@fontsource-variable/hanken-grotesk/index.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="Documents">
+    <div class="table" id="table">
+      <section class="sheet blank" id="blank">
+        <div class="invite" id="invite">
+          <h1>Drop something to print</h1>
+          <p>PDFs, photos, documents, web pages. Or paste a picture.</p>
+          <button class="button strong" id="choose" type="button">Choose a file</button>
+        </div>
+      </section>
+      <div id="documents"></div>
+      <button class="button addmore" id="addmore" type="button" hidden>Add another file</button>
+    </div>
+    <p class="opening" id="opening" role="status" hidden><i></i>Opening</p>
+    <div class="notices" id="notices" role="status" aria-live="polite"></div>
+    <section class="roller" id="roller" aria-label="Print jobs">
+      <div class="joblist" id="joblist" hidden></div>
+      <div class="rollerbar">
+        <button class="now" id="now" type="button" aria-expanded="false" aria-controls="joblist"><span id="nowText">Nothing printing</span></button>
+        <button class="onroller" id="nowCancel" type="button" hidden>Cancel</button>
+      </div>
+      <div class="ink" id="ink" role="progressbar" aria-label="Print progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    </section>
+  </main>
+
+  <aside class="panel" aria-label="Printer and options">
+    <div class="tabs" id="tabs" role="tablist" aria-label="What to do">
+      <button type="button" role="tab" data-mode="print" aria-selected="true">Print</button><button type="button" role="tab" data-mode="scan">Scan</button><button type="button" role="tab" data-mode="copy">Copy</button><button type="button" role="tab" data-mode="fax" hidden>Fax</button>
+    </div>
+    <div class="scroll" id="scroll">
+      <section id="setup" hidden></section>
+      <section id="ready" hidden>
+        <button class="printer" id="printer" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu"></button>
+        <div class="menu" id="menu" hidden></div>
+        <div class="supplies" id="supplies"></div>
+      </section>
+      <section id="noscanner" hidden></section>
+      <form class="options" id="scanner" autocomplete="off" hidden>
+        <div class="row" id="rowScanner"><label for="scanwith">Scanner</label><select id="scanwith" name="scanwith"></select></div>
+        <p class="hint" id="scanChecking" hidden>Checking what it can do</p>
+        <div class="row" id="rowWhat"><span id="kindLabel">Scanning</span>
+          <div class="choice" role="radiogroup" aria-labelledby="kindLabel"><label><input type="radio" name="what" value="documents" checked><span>Documents</span></label><label><input type="radio" name="what" value="photos"><span>Photos</span></label></div></div>
+        <div class="row" id="rowSource"><label for="source">Scan from</label><select id="source" name="source"></select></div>
+        <div class="row" id="rowBoth"><label for="both">Original has two sides</label><input class="switch" type="checkbox" role="switch" id="both" name="both"></div>
+        <div class="row" id="rowSeparate"><label for="separate">Save each photo separately</label><input class="switch" type="checkbox" role="switch" id="separate" name="separate" checked></div>
+        <div class="row" id="rowScanColor"><span id="scanInk">Color</span>
+          <div class="choice" role="radiogroup" aria-labelledby="scanInk"><label><input type="radio" name="scancolor" value="yes" checked><span>Color</span></label><label><input type="radio" name="scancolor" value="no"><span>Gray</span></label></div></div>
+        <div class="row" id="rowSize"><label for="size">Size</label><select id="size" name="size"></select></div>
+        <div class="row" id="rowDetail"><label for="detail">Detail</label><select id="detail" name="detail"></select></div>
+      </form>
+
+      <form class="options" id="options" autocomplete="off" hidden>
+        <div class="row" id="rowFax"><label for="number">Fax number</label><input id="number" name="number" type="tel" placeholder="9, 555 0134" autocomplete="off"></div>
+        <div class="row" id="rowCopies">
+          <label for="copies">Copies</label>
+          <div class="stepper"><button type="button" data-step="-1" aria-label="One fewer">−</button><input id="copies" name="copies" inputmode="numeric" value="1" maxlength="3"><button type="button" data-step="1" aria-label="One more">+</button></div>
+        </div>
+        <div class="row" id="rowColor">
+          <span id="inkLabel">Ink</span>
+          <div class="choice" role="radiogroup" aria-labelledby="inkLabel"><label><input type="radio" name="color" value="yes" checked><span>Color</span></label><label><input type="radio" name="color" value="no"><span>Black</span></label></div>
+        </div>
+        <div class="row" id="rowDuplex"><label for="duplex">Print both sides</label><input class="switch" type="checkbox" role="switch" id="duplex" name="duplex"></div>
+        <p class="hint" id="byHand" hidden>The first sides print, then the printer waits. Put the stack back in the tray and press its button.</p>
+        <div class="row" id="rowMedia"><label for="media">Paper</label><select id="media" name="media"></select></div>
+        <div class="row" id="rowType"><label for="paperType">Paper type</label><select id="paperType" name="paperType"></select></div>
+        <details id="more">
+          <summary>More options</summary>
+          <div class="row" id="rowPages"><label for="pages">Pages</label><input id="pages" name="pages" placeholder="All" aria-describedby="pagesHelp"></div>
+          <p class="problem" id="pagesHelp" hidden></p>
+          <div class="row" id="rowScale"><label for="scale">Size</label><select id="scale" name="scale"><option value="fit">Fit the paper</option><option value="fill">Fill the paper</option><option value="actual">Actual size</option></select></div>
+          <div class="row" id="rowPer"><label for="perSheet">Pages per sheet</label><select id="perSheet" name="perSheet"><option>1</option><option>2</option><option>4</option><option>6</option><option>9</option></select></div>
+          <div class="row" id="rowEdge" hidden><label for="edge">Flip on</label><select id="edge" name="edge"><option value="long">Long edge</option><option value="short">Short edge</option></select></div>
+          <div class="row" id="rowTone"><label for="tone">Darkness</label><select id="tone" name="tone"><option value="2">Much lighter</option><option value="1">Lighter</option><option value="0" selected>Normal</option><option value="-1">Darker</option><option value="-2">Much darker</option></select></div>
+          <div class="row" id="rowQuality"><label for="quality">Quality</label><select id="quality" name="quality"><option value="draft">Draft</option><option value="normal">Normal</option><option value="best">Best</option></select></div>
+        </details>
+      </form>
+    </div>
+    <div class="go" id="go" hidden><button class="button strong big" id="print" type="button" disabled>Print</button><button class="link" id="again" type="button" hidden>Start a new scan</button></div>
+  </aside>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div class="dropping" id="dropping" hidden><span>Drop to open</span></div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+PRINTANYTHING'S OWN CODE is free software under the GNU General Public License, version 2 or, at your option, any later
+version (GPL-2.0.txt). Two parts of it are ports of GPL programs: src/core/drivers/sag.js (rastertosag-gdi, by palz) and
+src/core/drivers/firmware.js (arm2hpdl from foo2zjs, by Rick Richardson).
+
+THE PRINTER DRIVERS in src/core/drivers/wasm are other people's free software, compiled to WebAssembly. Each one is a
+separate program that PrintAnything starts, hands pages to and reads the result from. Each keeps its own license:
+
+  Program                               From                                         License
+  hpcups                                HPLIP, HP Development Company                GPL 2 or later, BSD, MIT   hplip-copyright.txt
+  escpr                                 epson-inkjet-printer-escpr, Seiko Epson      GPL 2 or later, LGPL 2.1   escpr-copyright.txt
+  gutenprint                            Gutenprint, Robert Krawitz and others        GPL 2 or later             gutenprint-copyright.txt
+  foo2ddst foo2hbpl2 foo2hiperc foo2hp
+  foo2lava foo2oak foo2qpdl foo2slx
+  foo2xqx foo2zjs                       foo2zjs, Rick Richardson and others          GPL 2 or later             foo2zjs-copyright.txt
+  splix                                 SpliX, Aurélien Croc and others              GPL 2 only                 GPL-2.0.txt
+  brlaser                               brlaser, Peter De Wachter and others         GPL 2 or later             GPL-2.0.txt
+  capt                                  captdriver, Alexey Galakhov and others       GPL 3 or later             GPL-3.0.txt
+  carps                                 carps-cups, Ondrej Zary                      GPL 3                      GPL-3.0.txt
+  kpsl                                  rastertokpsl-re                              Apache 2.0                 Apache-2.0-rastertokpsl.txt
+  c2esp c2espC                          c2esp, Paul Newall                           GPL 2 or later             kodak-copyright.txt
+  dymolm dymolw                         DYMO CUPS drivers, Sanford L.P.              GPL 2 or later             dymo-copyright.txt
+  ptouch                                ptouch-driver, Arne John Glenstrup           GPL 2 or later             ptouch-copyright.txt
+  m2300w m2400w                         m2300w, Gerhard Fuernkranz, Leif Birkenfeld  GPL 2                      m2300w-copyright.txt
+  min12xxw                              min12xxw, Manuel Tobias Schiller             GPL 2 or later             min12xxw-copyright.txt
+  pnm2ppa                               pnm2ppa, the pnm2ppa project                 GPL 2 or later             ppa-copyright.txt
+  c2050                                 c2050, Marco Nenciarini and Christian Kornblum GPL (any version)       GPL-2.0.txt
+  rastertoepson rastertolabel ppd       CUPS 2.4, Apple and OpenPrinting             Apache 2.0 with exception  Apache-2.0-CUPS.txt
+
+Linked into some of them: libcups (Apache 2.0 with an exception for GPL 2 software, NOTICE-CUPS.txt), libcupsfilters and
+libppd (Apache 2.0), JBIG-KIT (GPL 2 or later), libtiff (libtiff.txt), zlib, the Independent JPEG Group's software, and
+the Emscripten runtime (MIT).
+
+PRINTER DESCRIPTIONS in src/core/drivers/data come from the same packages and from foomatic-db (foomatic-db.txt).
+
+SOURCE CODE. drivers/ holds everything needed to rebuild these programs: where each source comes from, at which
+version, its checksum, every change made to it, and the build script. drivers/fetch.sh downloads the sources. Anyone
+who passes PrintAnything on in built form must also make those sources available; keep a copy of what fetch.sh downloads.
+
+No printer maker's closed software is included. PrintAnything is not made or endorsed by any printer maker.

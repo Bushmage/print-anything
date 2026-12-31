@@ -1,0 +1,23 @@
+ubuntu cups main/c/cups cups_2.4.7-1.2ubuntu7.17.dsc cups_2.4.7.orig.tar.gz cups_2.4.7-1.2ubuntu7.17.debian.tar.xz
+ubuntu gutenprint main/g/gutenprint gutenprint_5.3.4.20220624T01008808d602-1build4.dsc gutenprint_5.3.4.20220624T01008808d602.orig.tar.xz gutenprint_5.3.4.20220624T01008808d602-1build4.debian.tar.xz
+ubuntu hplip main/h/hplip hplip_3.23.12+dfsg0-0ubuntu5.5.dsc hplip_3.23.12+dfsg0.orig.tar.xz hplip_3.23.12+dfsg0-0ubuntu5.5.debian.tar.xz
+ubuntu foo2zjs main/f/foo2zjs foo2zjs_20200505dfsg0-2ubuntu6.dsc foo2zjs_20200505dfsg0.orig.tar.xz foo2zjs_20200505dfsg0-2ubuntu6.debian.tar.xz
+ubuntu escpr universe/e/epson-inkjet-printer-escpr epson-inkjet-printer-escpr_1.7.17-4build2.dsc epson-inkjet-printer-escpr_1.7.17.orig.tar.gz epson-inkjet-printer-escpr_1.7.17-4build2.debian.tar.xz
+ubuntu ptouch main/p/ptouch-driver ptouch-driver_1.7-1build2.dsc ptouch-driver_1.7.orig.tar.gz ptouch-driver_1.7-1build2.debian.tar.xz
+ubuntu min12xxw main/m/min12xxw min12xxw_0.0.9-11build3.dsc min12xxw_0.0.9.orig.tar.gz min12xxw_0.0.9-11build3.debian.tar.xz
+ubuntu m2300w main/m/m2300w m2300w_0.51-15build2.dsc m2300w_0.51.orig.tar.gz m2300w_0.51-15build2.debian.tar.xz
+ubuntu kodak main/c/c2esp c2esp_27-11ubuntu7.dsc c2esp_27.orig.tar.gz c2esp_27-11ubuntu7.debian.tar.xz
+ubuntu dymo universe/d/dymo-cups-drivers dymo-cups-drivers_1.4.0-12build2.dsc dymo-cups-drivers_1.4.0.orig.tar.gz dymo-cups-drivers_1.4.0-12build2.debian.tar.xz
+ubuntu ppa main/p/pnm2ppa pnm2ppa_1.13+nondbs-0ubuntu10.dsc pnm2ppa_1.13+nondbs.orig.tar.gz pnm2ppa_1.13+nondbs-0ubuntu10.debian.tar.xz
+file jbigkit main/j/jbigkit/jbigkit_2.1.orig.tar.gz
+file tiff main/t/tiff/tiff_4.5.1+git230720.orig.tar.xz
+github brlaser Owl-Maintain/brlaser edf2770c4573973d5b90ce57ec407e675348c196
+github carps ondrej-zary/carps-cups b9af5a7588d0bb92164a0a651d9adbc38d3cca47
+github capt ValdikSS/captdriver 892f320c019974a5b737e000fcc2c8582264a131
+github kpsl sv99/rastertokpsl-re 4305c4de0760bf164737f1d02d9060030a9a29e5
+github foomatic OpenPrinting/foomatic-db a097433135d5b2dfc01d1bc0088b9ad108f7ba93
+file libcupsfilters main/libc/libcupsfilters/libcupsfilters_2.0.0.orig.tar.xz
+file libppd main/libp/libppd/libppd_2.0.0.orig.tar.xz
+github splix OpenPrinting/splix 0a5065d05a9ac198da8d1a76d50def8eba772f6d
+file sag main/r/rastertosag-gdi/rastertosag-gdi_0.1.orig.tar.gz
+file c2050 universe/c/c2050/c2050_0.3b.orig.tar.gz

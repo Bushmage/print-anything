@@ -1,0 +1,72 @@
+PRINTANYTHING RELEASE NOTES
+===========================
+
+
+Version 0.3.0
+First public release
+--------------------
+
+PrintAnything is a free app that prints, scans and copies with nearly any
+printer. Open it, click your printer, drop in a file, print.
+
+
+WHAT IT DOES
+
+  * Finds printers on your Wi-Fi, network and USB, and sets them up in a click.
+  * Carries 31 open-source printer driver programs, so many older and cheaper
+    printers work without their maker's software.
+  * Prints PDFs, photos (JPEG, PNG, HEIC and more), Word documents, web pages
+    and text. Excel, PowerPoint and OpenDocument files work too if LibreOffice
+    is installed.
+  * Scans documents and photos. Put several photos on the glass and each one
+    is saved as its own straightened picture.
+  * Saves as PDF, JPEG or PNG.
+  * Copies in one step, and faxes from printers that accept faxes over the
+    network.
+  * Shares a printer with phones and tablets, even an old one.
+  * Has no account, ads or tracking. Documents go from your computer to your
+    printer and nowhere else.
+
+
+WHICH FILE TO DOWNLOAD
+
+  Windows 10 or 11               PrintAnything-Windows.exe
+  Mac with an Apple chip         PrintAnything-Mac-arm64.dmg
+  Mac with an Intel chip         PrintAnything-Mac-x64.dmg
+  Ubuntu, Debian or Mint         PrintAnything-Linux.deb
+  Other Linux                    PrintAnything-Linux.AppImage
+
+  The Linux files are for ordinary 64-bit Intel and AMD computers.
+  Files with "source" in the name are for programmers.
+
+
+THE FIRST TIME YOU OPEN IT
+
+  Windows and Mac will warn you, because the app isn't signed yet.
+
+  Windows:  Click "More info", then "Run anyway".
+  Mac:      Try to open it once. Then go to System Settings, Privacy &
+            Security, scroll down and click "Open Anyway".
+            If it asks to find devices on your network, click Allow.
+            It can't find your printer without that.
+
+
+KNOWN LIMITS
+
+  * This is an early release. Most printers and scanners have been tested
+    only in simulation, so some models may need fixes.
+  * The Mac version is the newest and least tested.
+  * Some printers use a private format that nobody has worked out yet. They
+    include Canon UFR II lasers, some Pantum and Lexmark lasers, and most
+    dye-sublimation photo printers. They need their maker's driver installed.
+  * A few old HP LaserJets (1000, 1005, 1018, 1020, P1005 to P1009, P1505,
+    P1566 to P1569) need a file from HP, added once in Printer settings.
+  * USB scanners don't work on a Mac yet. Network scanners should.
+  * Canon LBP printers that use the CAPT format don't work on a Mac yet.
+
+
+LICENSE
+
+  Free software under the GNU GPL, version 2 or later. The bundled drivers
+  have their own licenses, listed in licenses/THIRD-PARTY.txt.
+  PrintAnything is not made or endorsed by any printer maker.

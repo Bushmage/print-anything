@@ -1,0 +1,153 @@
+{
+  "name": "printanything",
+  "productName": "PrintAnything",
+  "version": "0.3.0",
+  "description": "Print, scan and copy with any printer.",
+  "type": "module",
+  "main": "src/main/main.js",
+  "license": "GPL-2.0-or-later",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
+    "@hyzyla/pdfium": "^3.0.1",
+    "@img/sharp-wasm32": "0.35.6",
+    "heic-decode": "^2.1.0",
+    "koffi": "3.6.0",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.5",
+    "multicast-dns": "^7.2.5",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder"
+  },
+  "author": "PrintAnything contributors",
+  "build": {
+    "appId": "app.printanything.desktop",
+    "productName": "PrintAnything",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "build/icon.png",
+      "licenses/**",
+      "!**/*.{md,map,ts,cts,mts}",
+      "!node_modules/@hyzyla/pdfium/dist/*base64*",
+      "!node_modules/koffi/{doc,vendor}{,/**}"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "identity": "-",
+      "files": [
+        "!node_modules/@img/sharp-w*{,/**}",
+        "!node_modules/koffi{,/**}",
+        "!node_modules/@koromix{,/**}",
+        "!test{,/**}",
+        "!drivers{,/**}",
+        "!screenshots{,/**}",
+        "!dist{,/**}",
+        "!README.md",
+        "!*.log"
+      ],
+      "fileAssociations": [
+        {
+          "ext": [
+            "pdf",
+            "jpg",
+            "jpeg",
+            "png",
+            "heic",
+            "docx",
+            "txt",
+            "md"
+          ],
+          "name": "Printable document",
+          "role": "Viewer",
+          "rank": "Alternate"
+        }
+      ],
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "PrintAnything looks for printers and scanners on your network and sends your documents to them.",
+        "NSBonjourServices": [
+          "_ipp._tcp",
+          "_ipps._tcp",
+          "_printer._tcp",
+          "_pdl-datastream._tcp",
+          "_uscan._tcp",
+          "_uscans._tcp"
+        ]
+      },
+      "artifactName": "PrintAnything-Mac-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "files": [
+        "!node_modules/@img/sharp-w{asm,eb}*{,/**}",
+        "!test{,/**}",
+        "!drivers{,/**}",
+        "!screenshots{,/**}",
+        "!dist{,/**}",
+        "!README.md",
+        "!*.log"
+      ],
+      "artifactName": "PrintAnything-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "synopsis": "Print anything on any printer",
+      "mimeTypes": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ],
+      "files": [
+        "!node_modules/@img/sharp-linux*{,/**}",
+        "!node_modules/@img/sharp-libvips*{,/**}",
+        "!test{,/**}",
+        "!drivers{,/**}",
+        "!screenshots{,/**}",
+        "!dist{,/**}",
+        "!README.md",
+        "!*.log"
+      ],
+      "syncDesktopName": true,
+      "artifactName": "PrintAnything-Linux.${ext}",
+      "maintainer": "PrintAnything contributors <noreply@printanything.invalid>"
+    },
+    "publish": null,
+    "deb": {
+      "packageName": "printanything"
+    }
+  },
+  "desktopName": "printanything.desktop"
+}

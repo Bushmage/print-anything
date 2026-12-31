@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrintAnything: print, scan and copy with any printer</title>
+  <meta name="description" content="A free, open-source app that prints, scans and copies with nearly any printer. For Windows, Mac and Linux.">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { color-scheme: light dark; --table: #dfe4e8; --panel: #f6f7f8; --ink: #16191d; --soft: #56606a; --line: #c9d0d6; --strong: #16191d; --onstrong: #fff; --accent: #0a6c92; font: 400 17px/1.55 system-ui, sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { --table: #121518; --panel: #1c2024; --ink: #eceff2; --soft: #a0aab4; --line: #353c43; --strong: #eceff2; --onstrong: #16191d; --accent: #5fc1e4; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--table); color: var(--ink); }
+    main { max-width: 1040px; margin: 0 auto; padding: clamp(40px, 8vw, 96px) 24px 64px; }
+    h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 18px; text-wrap: balance; max-width: 14ch; }
+    h2 { font-size: 22px; letter-spacing: -.01em; margin: 56px 0 12px; }
+    p { margin: 0 0 14px; max-width: 60ch; }
+    a { color: var(--accent); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .lead { font-size: 20px; color: var(--soft); max-width: 46ch; margin-bottom: 28px; }
+    .get { display: inline-block; background: var(--strong); color: var(--onstrong); text-decoration: none; font-weight: 600; font-size: 19px; padding: 15px 28px; border-radius: 12px; }
+    .get:hover { opacity: .88; }
+    .note { color: var(--soft); font-size: 15px; margin-top: 12px; }
+    figure { margin: 48px 0 0; } img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 24px 60px -24px rgb(20 30 40 / .5); }
+    table { width: 100%; border-collapse: collapse; } td { padding: 14px 0; border-top: 1px solid var(--line); vertical-align: top; } td:last-child { text-align: right; } small { display: block; color: var(--soft); }
+    details { border-top: 1px solid var(--line); padding: 14px 0; } details:last-of-type { border-bottom: 1px solid var(--line); } summary { font-weight: 600; cursor: pointer; } details p { margin: 10px 0 0; }
+    footer { margin-top: 56px; color: var(--soft); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Print anything, on any printer.</h1>
+    <p class="lead">Click your printer, drop in a file, print. Scan, copy and save photos too. Free, with no account and no ads.</p>
+    <a class="get" id="get" href="#all">Choose your download</a>
+    <p class="note" id="note">For Windows, Mac and Linux.</p>
+    <figure><img src="print.png" width="2160" height="1520" alt="The PrintAnything window: a photo on the left, and simple printing options on the right."></figure>
+
+    <h2 id="all">All downloads</h2>
+    <table>
+      <tr><td>Windows<small>Windows 10 or 11</small></td><td><a data-file="PrintAnything-Windows.exe">Download</a></td></tr>
+      <tr><td>Mac with an Apple chip<small>M1 or later. Most Macs since late 2020</small></td><td><a data-file="PrintAnything-Mac-arm64.dmg">Download</a></td></tr>
+      <tr><td>Mac with an Intel chip<small>Not sure? Apple menu, About This Mac</small></td><td><a data-file="PrintAnything-Mac-x64.dmg">Download</a></td></tr>
+      <tr><td>Ubuntu, Debian or Mint<small>.deb</small></td><td><a data-file="PrintAnything-Linux.deb">Download</a></td></tr>
+      <tr><td>Other Linux<small>.AppImage. Allow it to run, then open it</small></td><td><a data-file="PrintAnything-Linux.AppImage">Download</a></td></tr>
+    </table>
+
+    <h2>Opening it the first time</h2>
+    <p>Your computer will warn you, because the app isn’t signed by a registered company yet.</p>
+    <details id="win"><summary>On Windows</summary><p>Open the file you downloaded. On the blue screen, click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+    <details id="mac"><summary>On a Mac</summary><p>Open the download and drag PrintAnything into Applications. Open it once and close the warning. Then go to <b>System Settings → Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b>.</p></details>
+
+    <h2>It scans, too</h2>
+    <p>Lay a few photos on the glass and each one comes out as its own picture, straightened. Save them, print them, or both.</p>
+    <figure><img src="scan.png" width="2160" height="1520" loading="lazy" alt="Three photos scanned together, shown as separate pictures."></figure>
+    <footer>Your documents go from your computer to your printer and nowhere else. Open source under the GPL. <a id="code" href="#">See the code and printer list</a></footer>
+  </main>
+  <script>
+    // The page works out which project it belongs to from its own address.
+    const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : null;
+    const project = location.pathname.split('/')[1];
+    const home = owner && project ? `https://github.com/${owner}/${project}` : '#';
+    const file = (name) => `${home}/releases/latest/download/${name}`;
+    for (const a of document.querySelectorAll('[data-file]')) a.href = file(a.dataset.file);
+    document.getElementById('code').href = home;
+    const ua = navigator.userAgent;
+    const get = document.getElementById('get'), note = document.getElementById('note');
+    const offer = (label, name, more) => { get.textContent = label; get.href = file(name); note.textContent = more; };
+    if (/Android|iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) note.textContent = 'Open this page on your computer to install it.';
+    else if (/Windows/.test(ua)) { offer('Download for Windows', 'PrintAnything-Windows.exe', 'Windows 10 or 11.'); document.getElementById('win').open = true; }
+    // Browsers don't say which chip a Mac has, so ask.
+    else if (/Mac/.test(ua)) { get.textContent = 'Download for Mac'; note.textContent = 'You’ll choose Apple or Intel chip next.'; document.getElementById('mac').open = true; }
+    else if (/Linux/.test(ua)) offer('Download for Linux', 'PrintAnything-Linux.deb', 'For Ubuntu, Debian and Mint. Others are below.');
+  </script>
+</body>
+</html>

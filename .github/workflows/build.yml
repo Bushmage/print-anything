@@ -1,0 +1,85 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ghostscript xvfb
+      - run: npm test
+      - if: runner.os != 'macOS'
+        run: npx electron-builder --publish never -c.extraMetadata.homepage=https://github.com/${{ github.repository }}
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      # Apple and Intel chips each need their own image library, so each gets its own install and build.
+      - if: runner.os == 'macOS'
+        run: |
+          for arch in arm64 x64; do
+            npm ci --cpu=$arch --os=darwin
+            test -d node_modules/@img/sharp-darwin-$arch
+            npx electron-builder --mac dmg --$arch --publish never
+          done
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      # Open what was just built and see that it works.
+      - if: runner.os == 'Windows'
+        run: node test/smoke.mjs dist/win-unpacked/PrintAnything.exe window.png
+      - if: runner.os == 'macOS'
+        run: |
+          codesign --verify --deep --strict --verbose=2 dist/mac-arm64/PrintAnything.app
+          codesign --verify --deep --strict --verbose=2 dist/mac/PrintAnything.app
+          node test/smoke.mjs dist/mac-arm64/PrintAnything.app/Contents/MacOS/PrintAnything window.png
+          sudo softwareupdate --install-rosetta --agree-to-license
+          node test/smoke.mjs dist/mac/PrintAnything.app/Contents/MacOS/PrintAnything window-intel.png
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y ./dist/PrintAnything-Linux.deb
+          xvfb-run -a node test/smoke.mjs /opt/PrintAnything/printanything window.png
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'window-${{ runner.os }}', path: 'window*.png', if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: printanything-${{ runner.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: error
+
+  # A tag like v0.3.0 becomes a release that anyone can download from.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'printanything-*', path: files, merge-multiple: true }
+      # The bundled drivers' licenses ask for their source code to be offered alongside.
+      - run: |
+          mkdir "$RUNNER_TEMP/driver-source" && bash drivers/fetch.sh "$RUNNER_TEMP/driver-source"
+          # The originals as downloaded; drivers/ in this repository holds the changes and the build script.
+          tar -C "$RUNNER_TEMP/driver-source" --exclude=.git -czf files/source-of-bundled-drivers.tar.gz dl $(awk '$1 == "github" { print $2 }' drivers/sources.txt)
+          cp RELEASE-NOTES.txt files/
+          cd files && sha256sum * > SHA256SUMS.txt && ls -la
+      - run: gh release create "$GITHUB_REF_NAME" files/* --title "PrintAnything ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
+        env: { GH_TOKEN: '${{ github.token }}' }
