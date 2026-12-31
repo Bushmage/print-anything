@@ -5,88 +5,181 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PrintAnything: print, scan and copy with any printer</title>
   <meta name="description" content="A free, open-source app that prints, scans and copies with nearly any printer. For Windows, Mac and Linux.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bushmage.github.io/print-anything/">
+  <meta property="og:title" content="PrintAnything, on any printer.">
+  <meta property="og:description" content="Click your printer, drop in a file, print. Free, for Windows, Mac and Linux.">
+  <meta property="og:image" content="https://bushmage.github.io/print-anything/share.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.png">
+  <link rel="preload" href="hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root { color-scheme: light dark; --table: #dfe4e8; --panel: #f6f7f8; --ink: #16191d; --soft: #56606a; --line: #c9d0d6; --strong: #16191d; --onstrong: #fff; --accent: #0a6c92; font: 400 17px/1.55 system-ui, sans-serif; }
-    @media (prefers-color-scheme: dark) { :root { --table: #121518; --panel: #1c2024; --ink: #eceff2; --soft: #a0aab4; --line: #353c43; --strong: #eceff2; --onstrong: #16191d; --accent: #5fc1e4; } }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--table); color: var(--ink); }
-    main { max-width: 1040px; margin: 0 auto; padding: clamp(40px, 8vw, 96px) 24px 64px; }
-    h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 18px; text-wrap: balance; max-width: 14ch; }
-    h2 { font-size: 22px; letter-spacing: -.01em; margin: 56px 0 12px; }
-    p { margin: 0 0 14px; max-width: 60ch; }
-    a { color: var(--accent); }
-    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .lead { font-size: 20px; max-width: 58ch; margin: 0 0 18px; }
-    .gets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0 40px; }
-    .gets section { background: var(--panel); border-radius: 14px; padding: 20px; }
-    .gets h2 { margin: 0 0 14px; }
-    .gets a { display: block; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
-    .gets a + a { margin-top: 10px; }
-    .gets a:hover { border-color: var(--ink); }
-    .gets .yours a { background: var(--strong); border-color: var(--strong); color: var(--onstrong); }
-    .gets .yours a:hover { opacity: .88; }
-    .gets small { font-weight: 400; font-size: 14px; color: inherit; opacity: .75; }
-    .gets p { color: var(--soft); font-size: 14px; margin: 12px 0 0; }
-    .note { color: var(--soft); margin: -20px 0 32px; }
-    @media (max-width: 800px) { .gets { grid-template-columns: 1fr; margin-top: 24px; } }
-    figure { margin: 48px 0 0; } img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 24px 60px -24px rgb(20 30 40 / .5); }
-    small { display: block; color: var(--soft); }
-    details { border-top: 1px solid var(--line); padding: 14px 0; } details:last-of-type { border-bottom: 1px solid var(--line); } summary { font-weight: 600; cursor: pointer; } details p { margin: 10px 0 0; }
-    footer { margin-top: 56px; color: var(--soft); font-size: 15px; }
+    @font-face { font-family: "Hanken Grotesk"; src: url(hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { color-scheme: light; --ink: #0f1211; --soft: #59615d; --line: #dce1de; --green: #009a49; --deep: #007d3b; --gutter: max(5vw, 20px); }
+    * { box-sizing: border-box; min-width: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.55 "Hanken Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wide { max-width: 1240px; margin-inline: auto; }
+    header, section, footer { padding-inline: var(--gutter); }
+    h1, h2, h3, p, figure { margin: 0; }
+    p { text-wrap: pretty; }
+    h1 { font-size: clamp(46px, 11.6vw, 140px); font-weight: 680; line-height: .96; letter-spacing: -.052em; margin-left: -.045em; }
+    h2 { font-size: clamp(32px, 4.6vw, 56px); font-weight: 660; line-height: 1.04; letter-spacing: -.036em; }
+    h3 { font-size: 20px; font-weight: 640; letter-spacing: -.012em; }
+    a { color: var(--deep); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    img { display: block; width: 100%; height: auto; }
+    .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    /* The name. "Anything" is inked in from left to right as the page opens. */
+    .name { white-space: nowrap; }
+    .name b { font-weight: inherit; color: var(--deep); }
+    h1 .name b { margin-left: .022em; padding-right: .06em; background: linear-gradient(90deg, var(--green) 50%, var(--ink) 50%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @media (prefers-reduced-motion: no-preference) { h1 .name b { animation: ink .85s .2s cubic-bezier(.6, 0, .2, 1) backwards; } }
+    @keyframes ink { from { background-position: 100% 0; } }
+
+    header { padding-top: clamp(36px, 6vw, 84px); }
+    .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(24px, 4vw, 64px); margin-top: clamp(24px, 3vw, 44px); font-size: clamp(18px, 1.55vw, 21px); line-height: 1.45; letter-spacing: -.008em; }
+
+    /* Downloads: one strip, three columns that end together. */
+    .get { margin-top: clamp(28px, 3.6vw, 52px); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+    .get > div { display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+    .get > div:first-child { border-left: 0; }
+    .get h3 { padding: 14px 20px 12px; }
+    .get > div:first-child h3 { padding-left: 0; }
+    .get a { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 10px 20px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.3; background: linear-gradient(var(--deep) 0 0) 0 0 / 0 100% no-repeat; transition: background-size .32s cubic-bezier(.3, 0, .1, 1), padding .32s cubic-bezier(.3, 0, .1, 1), color .16s; }
+    .get > div:first-child a { padding-left: 0; }
+    .get small { display: block; font-size: 15px; font-weight: 400; color: var(--soft); transition: color .16s; }
+    .get svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; transition: transform .32s cubic-bezier(.3, 0, .1, 1); }
+    .get > .yours a, .get > .yours:first-child a { background-color: var(--ink); color: #fff; padding-left: 20px; }
+    .get .yours a + a { border-top-color: #3a403d; }
+    .get .yours small { color: #b9c1bd; }
+    @media (hover: hover) { .get a:hover { background-size: 100% 100%; color: #fff; } .get > div:first-child a:hover { padding-left: 20px; } .get a:hover small { color: #fff; } .get a:hover svg { transform: translateY(3px); } }
+    .get a:active { background-size: 100% 100%; color: #fff; transition-duration: 0s; }
+    .get a:active small { color: #fff; }
+    .hint { margin-top: 12px; color: var(--soft); font-size: 15px; }
+
+    .window { border-radius: clamp(8px, 1vw, 14px); overflow: hidden; background: #dfe4e8; }
+    .field { margin-top: clamp(44px, 6vw, 88px); padding-block: clamp(20px, 5vw, 72px); background: var(--green); }
+
+    .scan { padding-block: clamp(56px, 8vw, 120px); }
+    .scan .words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(24px, 4vw, 64px); align-items: end; }
+    .scan .words p { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.45; }
+    /* The two widths make both pictures the same height. */
+    .pair { display: grid; grid-template-columns: 727fr 1528fr; gap: clamp(10px, 1.6vw, 24px); margin-top: clamp(28px, 4vw, 56px); }
+    .pair .window { border: 1px solid var(--line); }
+    figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; }
+
+    .first { background: #f1f4f2; padding-block: clamp(52px, 7vw, 100px); }
+    .first > div > p { margin-top: 14px; max-width: 56ch; }
+    .first .three { gap: 28px clamp(24px, 4vw, 56px); margin-top: clamp(28px, 3.4vw, 48px); }
+    .first .three > div { border-top: 2px solid var(--ink); padding-top: 14px; }
+    .first .three p { margin-top: 6px; }
+
+    footer { padding-block: 36px 48px; }
+    footer .wide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; }
+    footer p { color: var(--soft); font-size: 16px; }
+    footer .by { color: var(--ink); font-weight: 560; }
+
+    @media (max-width: 760px) {
+      .about, .three, .scan .words { grid-template-columns: minmax(0, 1fr); }
+      .get > div { border-left: 0; }
+      .get > div + div { border-top: 1px solid var(--line); }
+      .get h3, .get a { padding-inline: 0; }
+      .pair { grid-template-columns: 727fr 557fr; }
+      .field { padding-inline: 14vw; }
+      footer .by { order: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Print anything, on any printer.</h1>
-    <div class="gets" id="downloads">
-      <section data-os="win">
-        <h2>Windows</h2>
-        <a data-file="PrintAnything-Windows.exe">Download<small>Windows 10 or 11</small></a>
-      </section>
-      <section data-os="mac">
-        <h2>Mac</h2>
-        <a data-file="PrintAnything-Mac-arm64.dmg">Apple chip<small>M1 or later</small></a>
-        <a data-file="PrintAnything-Mac-x64.dmg">Intel chip<small>Most Macs before late 2020</small></a>
-        <p>Not sure? Open the Apple menu, then About This Mac.</p>
-      </section>
-      <section data-os="linux">
-        <h2>Linux</h2>
-        <a data-file="PrintAnything-Linux.deb">Ubuntu, Debian or Mint<small>.deb</small></a>
-        <a data-file="PrintAnything-Linux.AppImage">Other Linux<small>.AppImage</small></a>
-      </section>
+  <header>
+    <div class="wide">
+      <h1><span class="name">Print<b>Anything</b></span><br>on any printer.</h1>
+      <div class="about">
+        <p>Printing sucks. Setting up a printer is always full of proprietary hassles and endlessly complicated incompatibilities all for what should be an extremely simple task.</p>
+        <p><span class="name">Print<b>Anything</b></span> solves that. Click your printer, drop in a file, print. Scan, copy and save photos too. Free, with no account and no ads.</p>
+      </div>
+      <div class="get three" id="downloads">
+        <div data-os="win">
+          <h3>Windows</h3>
+          <a href="https://github.com/Bushmage/print-anything/releases/latest/download/PrintAnything-Windows.exe"><span>Download<small>Windows 10 or 11</small></span></a>
+        </div>
+        <div data-os="mac">
+          <h3>Mac</h3>
+          <a href="https://github.com/Bushmage/print-anything/releases/latest/download/PrintAnything-Mac-arm64.dmg"><span>Apple chip<small>M1 or later</small></span></a>
+          <a href="https://github.com/Bushmage/print-anything/releases/latest/download/PrintAnything-Mac-x64.dmg"><span>Intel chip<small>Most Macs before late 2020</small></span></a>
+        </div>
+        <div data-os="linux">
+          <h3>Linux</h3>
+          <a href="https://github.com/Bushmage/print-anything/releases/latest/download/PrintAnything-Linux.deb"><span>Ubuntu, Debian or Mint<small>.deb</small></span></a>
+          <a href="https://github.com/Bushmage/print-anything/releases/latest/download/PrintAnything-Linux.AppImage"><span>Other Linux<small>.AppImage</small></span></a>
+        </div>
+      </div>
+      <p class="hint" id="hint">Not sure which Mac you have? Open the Apple menu, then About This Mac.</p>
     </div>
-    <p class="note" id="note" hidden>Open this page on your computer to install it.</p>
-    <p class="lead">Printing sucks. Setting up a printer is always full of proprietary hassles and endlessly complicated incompatibilities all for what should be an extremely simple task.</p>
-    <p class="lead">PrintAnything solves that. Click your printer, drop in a file, print. Scan, copy and save photos too. Free, with no account and no ads.</p>
-    <figure><img src="print.png" width="2160" height="1520" alt="The PrintAnything window: a photo on the left, and simple printing options on the right."></figure>
+  </header>
 
-    <h2>Opening it the first time</h2>
-    <p>Windows and Mac will warn you, because the app isn’t signed by a registered company yet.</p>
-    <details id="win"><summary>On Windows</summary><p>Open the file you downloaded. On the blue screen, click <b>More info</b>, then <b>Run anyway</b>.</p></details>
-    <details id="mac"><summary>On a Mac</summary><p>Open the download and drag PrintAnything into Applications. Open it once and close the warning. Then go to <b>System Settings → Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b>.</p></details>
-    <details id="linux"><summary>On Linux</summary><p>Open the .deb with your software installer. For the .AppImage, open its <b>Properties</b>, allow it to run as a program, then double-click it.</p></details>
+  <section class="field">
+    <picture class="wide window" style="display:block">
+      <source media="(max-width: 760px)" srcset="print-small.webp" width="780" height="1400">
+      <img src="print.webp" width="2200" height="1440" fetchpriority="high" alt="The PrintAnything window. A photo sits on a sheet of paper, with the printer, copies, ink and paper beside it and one Print button.">
+    </picture>
+  </section>
 
-    <h2>It scans, too</h2>
-    <p>Lay a few photos on the glass and each one comes out as its own picture, straightened. Save them, print them, or both.</p>
-    <figure><img src="scan.png" width="2160" height="1520" loading="lazy" alt="Three photos scanned together, shown as separate pictures."></figure>
-    <footer>Your documents go from your computer to your printer and nowhere else. Open source under the GPL. <a id="code" href="#">See the code and printer list</a></footer>
-  </main>
+  <section class="scan">
+    <div class="wide">
+      <div class="words">
+        <h2>It scans, too</h2>
+        <p>Lay a few photos on the glass and each one comes out as its own picture, straightened. Save them, print them, or both.</p>
+      </div>
+      <div class="pair">
+        <figure>
+          <div class="window"><img src="glass.webp" width="900" height="1238" loading="lazy" alt="Three photos lying crooked on a scanner's glass."></div>
+          <figcaption>On the glass</figcaption>
+        </figure>
+        <figure>
+          <picture class="window" style="display:block">
+            <source media="(max-width: 760px)" srcset="scan-small.webp" width="780" height="1400">
+            <img src="scan.webp" width="2200" height="1440" loading="lazy" alt="The same photos in PrintAnything, each one separate and straight.">
+          </picture>
+          <figcaption>In <span class="name">Print<b>Anything</b></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="first">
+    <div class="wide">
+      <h2>Opening it the first time</h2>
+      <p>Windows and Mac will warn you, because the app isn’t signed by a registered company yet.</p>
+      <div class="three">
+        <div><h3>Windows</h3><p>Open the file you downloaded. On the blue screen, click <b>More info</b>, then <b>Run anyway</b>.</p></div>
+        <div><h3>Mac</h3><p>Open the download and drag PrintAnything into Applications. Open it once and close the warning. Then go to <b>System Settings</b>, <b>Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b>.</p></div>
+        <div><h3>Linux</h3><p>Open the .deb with your software installer. For the .AppImage, open its <b>Properties</b>, allow it to run as a program, then double-click it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wide">
+      <p>Your documents go from your computer to your printer and nowhere else.<br>Open source under the GPL. <a id="code" href="https://github.com/Bushmage/print-anything">See the code and printer list</a></p>
+      <p class="by">An application designed by <a href="https://www.kylebushwriting.com">Kyle Bush</a></p>
+    </div>
+  </footer>
+
   <script>
-    // The page works out which project it belongs to from its own address.
-    const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : null;
-    const project = location.pathname.split('/')[1];
-    const home = owner && project ? `https://github.com/${owner}/${project}` : '#';
-    const file = (name) => `${home}/releases/latest/download/${name}`;
-    for (const a of document.querySelectorAll('[data-file]')) a.href = file(a.dataset.file);
-    document.getElementById('code').href = home;
+    for (const a of document.querySelectorAll('.get a')) {
+      a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.8 10 13.3l4.5-4.5M3.5 17h13"/></svg>');
+    }
     const ua = navigator.userAgent;
     const phone = /Android|iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
     const os = phone ? null : /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : null;
-    document.getElementById('note').hidden = !phone;
     document.querySelector(`[data-os="${os}"]`)?.classList.add('yours');
-    const help = document.getElementById(os);
-    if (help) help.open = true;
+    if (phone) document.getElementById('hint').textContent = 'Open this page on your computer to install it.';
   </script>
 </body>
 </html>
