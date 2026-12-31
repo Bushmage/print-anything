@@ -3,6 +3,7 @@
   "productName": "PrintAnything",
   "version": "0.3.0",
   "description": "Print, scan and copy with any printer.",
+  "homepage": "https://github.com/Bushmage/print-anything",
   "type": "module",
   "main": "src/main/main.js",
   "license": "GPL-2.0-or-later",
@@ -46,6 +47,7 @@
       "!node_modules/@hyzyla/pdfium/dist/*base64*",
       "!node_modules/koffi/{doc,vendor}{,/**}"
     ],
+    "npmRebuild": false,
     "mac": {
       "category": "public.app-category.utilities",
       "target": [
@@ -58,6 +60,8 @@
         }
       ],
       "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
       "files": [
         "!node_modules/@img/sharp-w*{,/**}",
         "!node_modules/koffi{,/**}",

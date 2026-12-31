@@ -25,13 +25,14 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ghostscript xvfb
       - run: npm test
       - if: runner.os != 'macOS'
-        run: npx electron-builder --publish never -c.extraMetadata.homepage=https://github.com/${{ github.repository }}
+        run: npx electron-builder --publish never
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
       # Apple and Intel chips each need their own image library, so each gets its own install and build.
+      # Install scripts are skipped because they would compile koffi, which only the Windows version uses.
       - if: runner.os == 'macOS'
         run: |
           for arch in arm64 x64; do
-            npm ci --cpu=$arch --os=darwin
+            npm ci --ignore-scripts --cpu=$arch --os=darwin
             test -d node_modules/@img/sharp-darwin-$arch
             npx electron-builder --mac dmg --$arch --publish never
           done
