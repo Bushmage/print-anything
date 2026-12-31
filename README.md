@@ -17,7 +17,7 @@ npm install
 npm start
 ```
 
-Needs Node 22.12 or later. To make an installer for the computer you're on: `npm run dist`. `.github/workflows/build.yml` builds Windows, Mac and Linux installers on GitHub, opens each one to check it, and publishes a release whenever a tag like `v0.3.0` is pushed. `docs/` is the download page.
+Needs Node 22.12 or later. To make an installer for the computer you're on: `npm run dist`. `.github/workflows/build.yml` builds Windows, Mac and Linux installers on GitHub, opens each one to check it, and publishes a release when you run it from the Actions tab with Publish ticked. Raise the version in `package.json` first. `docs/` is the download page.
 
 ## What it can print to
 
