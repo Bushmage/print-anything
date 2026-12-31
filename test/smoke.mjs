@@ -30,7 +30,10 @@ async function until(what, look, ms = 60_000) {
 }
 
 try {
-  const page = await until('the window', async () => (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((p) => p.type === 'page'));
+  // An Intel app's first start on an Apple chip is translated first, which can take minutes on a busy build machine.
+  const started = Date.now();
+  const page = await until('the window', async () => (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((p) => p.type === 'page'), 300_000);
+  console.log(`The window took ${((Date.now() - started) / 1000).toFixed(1)} s.`);
   const socket = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = () => reject(new Error('could not reach the window')); });
   const waiting = new Map();
