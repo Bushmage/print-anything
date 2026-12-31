@@ -17,12 +17,21 @@
     p { margin: 0 0 14px; max-width: 60ch; }
     a { color: var(--accent); }
     a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .lead { font-size: 20px; color: var(--soft); max-width: 46ch; margin-bottom: 28px; }
-    .get { display: inline-block; background: var(--strong); color: var(--onstrong); text-decoration: none; font-weight: 600; font-size: 19px; padding: 15px 28px; border-radius: 12px; }
-    .get:hover { opacity: .88; }
-    .note { color: var(--soft); font-size: 15px; margin-top: 12px; }
+    .lead { font-size: 20px; max-width: 58ch; margin: 0 0 18px; }
+    .gets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0 40px; }
+    .gets section { background: var(--panel); border-radius: 14px; padding: 20px; }
+    .gets h2 { margin: 0 0 14px; }
+    .gets a { display: block; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; }
+    .gets a + a { margin-top: 10px; }
+    .gets a:hover { border-color: var(--ink); }
+    .gets .yours a { background: var(--strong); border-color: var(--strong); color: var(--onstrong); }
+    .gets .yours a:hover { opacity: .88; }
+    .gets small { font-weight: 400; font-size: 14px; color: inherit; opacity: .75; }
+    .gets p { color: var(--soft); font-size: 14px; margin: 12px 0 0; }
+    .note { color: var(--soft); margin: -20px 0 32px; }
+    @media (max-width: 800px) { .gets { grid-template-columns: 1fr; margin-top: 24px; } }
     figure { margin: 48px 0 0; } img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 24px 60px -24px rgb(20 30 40 / .5); }
-    table { width: 100%; border-collapse: collapse; } td { padding: 14px 0; border-top: 1px solid var(--line); vertical-align: top; } td:last-child { text-align: right; } small { display: block; color: var(--soft); }
+    small { display: block; color: var(--soft); }
     details { border-top: 1px solid var(--line); padding: 14px 0; } details:last-of-type { border-bottom: 1px solid var(--line); } summary { font-weight: 600; cursor: pointer; } details p { margin: 10px 0 0; }
     footer { margin-top: 56px; color: var(--soft); font-size: 15px; }
   </style>
@@ -30,24 +39,33 @@
 <body>
   <main>
     <h1>Print anything, on any printer.</h1>
-    <p class="lead">Click your printer, drop in a file, print. Scan, copy and save photos too. Free, with no account and no ads.</p>
-    <a class="get" id="get" href="#all">Choose your download</a>
-    <p class="note" id="note">For Windows, Mac and Linux.</p>
+    <div class="gets" id="downloads">
+      <section data-os="win">
+        <h2>Windows</h2>
+        <a data-file="PrintAnything-Windows.exe">Download<small>Windows 10 or 11</small></a>
+      </section>
+      <section data-os="mac">
+        <h2>Mac</h2>
+        <a data-file="PrintAnything-Mac-arm64.dmg">Apple chip<small>M1 or later</small></a>
+        <a data-file="PrintAnything-Mac-x64.dmg">Intel chip<small>Most Macs before late 2020</small></a>
+        <p>Not sure? Open the Apple menu, then About This Mac.</p>
+      </section>
+      <section data-os="linux">
+        <h2>Linux</h2>
+        <a data-file="PrintAnything-Linux.deb">Ubuntu, Debian or Mint<small>.deb</small></a>
+        <a data-file="PrintAnything-Linux.AppImage">Other Linux<small>.AppImage</small></a>
+      </section>
+    </div>
+    <p class="note" id="note" hidden>Open this page on your computer to install it.</p>
+    <p class="lead">Printing sucks. Setting up a printer is always full of proprietary hassles and endlessly complicated incompatibilities all for what should be an extremely simple task.</p>
+    <p class="lead">PrintAnything solves that. Click your printer, drop in a file, print. Scan, copy and save photos too. Free, with no account and no ads.</p>
     <figure><img src="print.png" width="2160" height="1520" alt="The PrintAnything window: a photo on the left, and simple printing options on the right."></figure>
 
-    <h2 id="all">All downloads</h2>
-    <table>
-      <tr><td>Windows<small>Windows 10 or 11</small></td><td><a data-file="PrintAnything-Windows.exe">Download</a></td></tr>
-      <tr><td>Mac with an Apple chip<small>M1 or later. Most Macs since late 2020</small></td><td><a data-file="PrintAnything-Mac-arm64.dmg">Download</a></td></tr>
-      <tr><td>Mac with an Intel chip<small>Not sure? Apple menu, About This Mac</small></td><td><a data-file="PrintAnything-Mac-x64.dmg">Download</a></td></tr>
-      <tr><td>Ubuntu, Debian or Mint<small>.deb</small></td><td><a data-file="PrintAnything-Linux.deb">Download</a></td></tr>
-      <tr><td>Other Linux<small>.AppImage. Allow it to run, then open it</small></td><td><a data-file="PrintAnything-Linux.AppImage">Download</a></td></tr>
-    </table>
-
     <h2>Opening it the first time</h2>
-    <p>Your computer will warn you, because the app isn’t signed by a registered company yet.</p>
+    <p>Windows and Mac will warn you, because the app isn’t signed by a registered company yet.</p>
     <details id="win"><summary>On Windows</summary><p>Open the file you downloaded. On the blue screen, click <b>More info</b>, then <b>Run anyway</b>.</p></details>
     <details id="mac"><summary>On a Mac</summary><p>Open the download and drag PrintAnything into Applications. Open it once and close the warning. Then go to <b>System Settings → Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b>.</p></details>
+    <details id="linux"><summary>On Linux</summary><p>Open the .deb with your software installer. For the .AppImage, open its <b>Properties</b>, allow it to run as a program, then double-click it.</p></details>
 
     <h2>It scans, too</h2>
     <p>Lay a few photos on the glass and each one comes out as its own picture, straightened. Save them, print them, or both.</p>
@@ -63,13 +81,12 @@
     for (const a of document.querySelectorAll('[data-file]')) a.href = file(a.dataset.file);
     document.getElementById('code').href = home;
     const ua = navigator.userAgent;
-    const get = document.getElementById('get'), note = document.getElementById('note');
-    const offer = (label, name, more) => { get.textContent = label; get.href = file(name); note.textContent = more; };
-    if (/Android|iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) note.textContent = 'Open this page on your computer to install it.';
-    else if (/Windows/.test(ua)) { offer('Download for Windows', 'PrintAnything-Windows.exe', 'Windows 10 or 11.'); document.getElementById('win').open = true; }
-    // Browsers don't say which chip a Mac has, so ask.
-    else if (/Mac/.test(ua)) { get.textContent = 'Download for Mac'; note.textContent = 'You’ll choose Apple or Intel chip next.'; document.getElementById('mac').open = true; }
-    else if (/Linux/.test(ua)) offer('Download for Linux', 'PrintAnything-Linux.deb', 'For Ubuntu, Debian and Mint. Others are below.');
+    const phone = /Android|iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+    const os = phone ? null : /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : null;
+    document.getElementById('note').hidden = !phone;
+    document.querySelector(`[data-os="${os}"]`)?.classList.add('yours');
+    const help = document.getElementById(os);
+    if (help) help.open = true;
   </script>
 </body>
 </html>

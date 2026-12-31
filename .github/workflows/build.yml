@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    # The download page isn't part of the app.
+    paths-ignore: ['docs/**']
   pull_request:
   workflow_dispatch:
     inputs:
