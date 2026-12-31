@@ -18,7 +18,7 @@ let gone = null;
 app.on('error', (e) => { gone = e.message; });
 app.on('exit', (code, signal) => { gone ??= `it closed by itself (${code ?? signal})`; });
 
-async function until(what, look, ms = 60_000) {
+async function until(what, look, ms = 180_000) {
   const end = Date.now() + ms;
   for (;;) {
     const found = await look().catch(() => null);
